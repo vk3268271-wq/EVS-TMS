@@ -1,0 +1,29 @@
+EVP-TMS (C++ console version) - how to run
+==========================================
+
+With Dev-C++
+  1. Open EVP-TMS.dev in Dev-C++.
+  2. Press F11 (Compile & Run).
+  3. A console window opens with the menu. Type a number and press Enter.
+  Keep network.txt in the same folder as the program: it holds the Islamabad road network.
+
+Without the project file (any C++ compiler)
+  g++ main.cpp -o EVP-TMS
+  EVP-TMS
+
+A good order for a demonstration
+  3   Load the 3 sample requests      (entered least urgent first)
+  4   Show waiting requests           (the max-heap puts severity 5 on top)
+  5   Dispatch all waiting requests   (Dijkstra route for each vehicle)
+  7   Move the clock forward, e.g. 60 seconds at a time
+      -> watch each junction turn green before the vehicle arrives
+  10  Explain a junction              (why is it green, step by step)
+  11  Cancel a vehicle                (its junctions go back to normal)
+  8   Run until every vehicle has arrived
+  12  Time saved vs normal signals
+  13  Demo: three vehicles reach junction J at the same moment
+      -> severity first; same severity: more distance left goes first
+
+Automatic tests (22 checks)
+  g++ -I. tests/test_core.cpp -o test_core
+  test_core
